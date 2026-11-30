@@ -1,0 +1,119 @@
+able Manufacturer [headercolor: #175e7a] {
+	Manufacturer_id integer [ pk, increment, not null ]
+	Manufacturer_Name linestring
+}
+
+Table Cars [headercolor: #175e7a] {
+	ID_Car integer [ pk, increment, not null ]
+	manufacturer_name linestring
+	model_car linestring
+}
+
+Table Customers [headercolor: #175e7a] {
+	Customer_id integer [ pk, increment, not null ]
+	Customer_FirstName linestring [ not null ]
+	Customer_LastName linestring [ not null ]
+	Customer_Phone_number linestring [ not null ]
+	Customer_email linestring [ not null ]
+	Customer_address linestring [ not null ]
+	Customer_city linestring [ not null ]
+	Customer_state linestring [ not null ]
+	Customer_Country linestring [ not null ]
+	Customer_zip_code integer [ not null ]
+}
+
+Table Salespersons [headercolor: #175e7a] {
+	Salesperson_ID integer [ pk, increment, not null ]
+	Salesperson_Name linestring [ not null ]
+	Salesperson_Store linestring [ not null ]
+	Salesperson_Adress linestring [ not null ]
+	Salesperson_Zip integer [ not null ]
+	Salesperson_City linestring [ not null ]
+	Salesperson_State linestring [ not null ]
+	Salesperson_Country linestring [ not null ]
+}
+
+Table Invoices [headercolor: #175e7a] {
+	Invoice_number integer [ pk, increment, not null ]
+	Invoice_date date [ not null ]
+	Invoice_ID_Car integer [ not null ]
+	Invoice_Salespersons_ID integer [ not null ]
+	Invoice_Customer_ID integer [ not null ]
+	Invoice_Customer_Name linestring [ not null ]
+	Invoice_VIN integer [ not null ]
+}
+
+Table Specific_car [headercolor: #175e7a] {
+	VIN integer [ pk, increment, not null ]
+	ID_Car integer [ not null ]
+	"Registration number" linestring [ not null ]
+	Registration_date date [ not null ]
+	Color linestring [ not null ]
+}
+
+Table City [headercolor: #175e7a] {
+	Zip_code integer [ pk, increment, not null ]
+	City_Name linestring [ not null ]
+	City_State linestring [ not null ]
+}
+
+Table State [headercolor: #175e7a] {
+	id_State integer [ pk, increment, not null ]
+	State_name linestring [ not null ]
+	State_country linestring [ not null ]
+}
+
+Table Country [headercolor: #175e7a] {
+	Country_code linestring [ pk, not null ]
+	Country_name linestring
+}
+
+Table Store [headercolor: #175e7a] {
+	Store_ID integer [ pk, increment, not null ]
+	Store_Name linestring [ not null ]
+	Store_Address linestring [ not null ]
+	Store_City linestring [ not null ]
+	Store_Zip integer [ not null ]
+	Store_State linestring [ not null ]
+	Store_Country linestring [ not null ]
+	Store_Phone linestring [ not null ]
+}
+
+Ref fk_Cars_manufacturer_name_Manufacturer {
+	Cars.manufacturer_name - Manufacturer.Name [ delete: no action, update: no action ]
+}
+
+Ref fk_Cars_ID_Car_Specific_car {
+	Cars.ID_Car < Specific_car.ID_Car [ delete: no action, update: no action ]
+}
+
+Ref fk_Specific_car_VIN_Invoices {
+	Specific_car.VIN - Invoices.Invoice_VIN [ delete: no action, update: no action ]
+}
+
+Ref fk_Specific_car_ID_Car_Invoices {
+	Specific_car.ID_Car < Invoices.Invoice_ID_Car [ delete: no action, update: no action ]
+}
+
+Ref fk_Customers_Customer_id_Invoices {
+	Customers.Customer_id > Invoices.Invoice_Customer_ID [ delete: no action, update: no action ]
+}
+
+Ref fk_Customers_Customer_zip_code_City {
+	Customers.Customer_zip_code < City.Zip_code [ delete: no action, update: no action ]
+}
+
+Ref fk_City_City_State_State {
+	City.City_State < State.State_name [ delete: no action, update: no action ]
+}
+
+Ref fk_Country_Country_name_State {
+	Country.Country_name > State.State_country [ delete: no action, update: no action ]
+}
+
+Ref fk_Salespersons_Salesperson_ID_Invoices {
+	Salespersons.Salesperson_ID > Invoices.Invoice_Salespersons_ID [ delete: no action, update: no action ]
+}
+
+Ref fk_Store_Store_Name_Salespersons {
+	Store.Store_Name > Salespersons.Salesperson_Store [ delete: no action, update: no action ]

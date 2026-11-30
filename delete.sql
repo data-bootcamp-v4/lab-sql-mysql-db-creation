@@ -1,0 +1,3 @@
+ALTER TABLE Specific_car ADD PRIMARY KEY (ID_CAR);
+DELETE FROM Specific_car
+WHERE ID_CAR = 05;
