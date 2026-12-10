@@ -235,3 +235,14 @@ git push origin master
 - [MySQL Reference: INSERT Syntax](https://dev.mysql.com/doc/refman/8.0/en/insert.html)
 - [MySQL Reference: UPDATE Syntax](https://dev.mysql.com/doc/refman/8.0/en/update.html)
 - [MySQL Reference: DELETE Syntax](https://dev.mysql.com/doc/refman/8.0/en/delete.html)
+
+
+## Challenge 1 - Database Design
+
+The following Entity-Relationship Diagram (ERD) represents the database design for the car dealership.
+
+The database consists of four related tables: cars, customers, salespersons, and invoices. Primary and foreign keys are used to establish relationships between the tables.
+
+![Car Dealership Database ERD](erd.png)
+
+The editable MySQL Workbench model is also available in `lab_mysql.mwb`.
