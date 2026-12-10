@@ -1,26 +1,40 @@
+-- Select the database
 USE lab_mysql;
 
-SHOW CREATE TABLE invoices;
-
-SELECT
-    CONSTRAINT_NAME,
-    COLUMN_NAME,
-    REFERENCED_TABLE_NAME,
-    REFERENCED_COLUMN_NAME
-FROM information_schema.KEY_COLUMN_USAGE
-WHERE TABLE_SCHEMA = 'lab_mysql'
-    AND TABLE_NAME = 'invoices'
-    AND REFERENCED_TABLE_NAME IS NOT NULL;
-    
+-- Verify the database tables
 SHOW TABLES;
 
-SELECT * FROM cars;
+-- Verify the car records
+SELECT * FROM cars
+ORDER BY id;
 
-SELECT * FROM customers;
+-- Verify the customer records
+SELECT * FROM customers
+ORDER BY id;
 
-SELECT * FROM salespersons;
+-- Verify the salesperson records
+SELECT * FROM salespersons
+ORDER BY id;
 
-SELECT * FROM invoices;
+-- Verify the invoice records
+SELECT * FROM invoices
+ORDER BY id;
+
+-- Verify the updated customer email addresses
+SELECT id, cust_name, cust_email
+FROM customers
+ORDER BY id;
+
+-- Verify that car ID 4 has been deleted
+SELECT *
+FROM cars
+WHERE id = 4;
+
+-- Identify any remaining duplicated VINs
+SELECT vin, COUNT(*) AS duplicate_count
+FROM cars
+GROUP BY vin
+HAVING COUNT(*) > 1;
 
 -- Verify relationships between all four tables
 SELECT
@@ -39,33 +53,3 @@ INNER JOIN customers
 INNER JOIN salespersons
     ON invoices.salesperson = salespersons.id
 ORDER BY invoices.id;
-
-SELECT id, cust_name, cust_email
-FROM customers
-ORDER BY id;
-
--- Identify duplicated VINs
-SELECT vin, COUNT(*) AS duplicate_count
-FROM cars
-GROUP BY vin
-HAVING COUNT(*) > 1;
-
--- Display cars with the duplicated VIN
-SELECT *
-FROM cars
-WHERE vin = 'DAM41UDN3CHU2WVF6';
-
--- Check whether duplicated cars are referenced in invoices
-SELECT *
-FROM invoices
-WHERE car IN (5, 6);
-
--- Verify the remaining car records
-SELECT * FROM cars
-ORDER BY id;
-
--- Verify that no duplicated VINs remain
-SELECT vin, COUNT(*) AS duplicate_count
-FROM cars
-GROUP BY vin
-HAVING COUNT(*) > 1;
