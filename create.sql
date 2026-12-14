@@ -38,15 +38,18 @@ zip_code varchar(20) not null
 
 );
 
-Drop table if exists invoices;
+DROP TABLE IF EXISTS invoices;
 
 Create table invoices(
-id int auto_increment primary key not null, 
+id int auto_increment primary key not null,
 invoice_number varchar(20) unique not null,
 invoice_date date not null,
 car_id int unique not null,
 customer_id int not null,
-salesperson_id int not null
+salesperson_id int not null,
+FOREIGN KEY (car_id) REFERENCES cars(id),
+FOREIGN KEY (customer_id) REFERENCES customers(id),
+FOREIGN KEY (salesperson_id) REFERENCES salespersons(id)
 );
 
 
