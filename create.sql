@@ -6,7 +6,7 @@ Drop table if exists cars;
 
 Create table cars(
 id int auto_increment primary key not null,
-vin varchar(17) unique not null, 
+vin varchar(17) not null, 
 manufacturer varchar(50) not null,
 model varchar(50) not null,
 year year not null,
