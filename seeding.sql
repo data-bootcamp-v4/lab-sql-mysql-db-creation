@@ -7,7 +7,7 @@ VALUES ('3K096I98581DHSNUP', 'Volkswagen', 'Tiguan', '2019', 'Blue'),
 	('RKXVNNIHLVVZOUB4M', 'Ford', 'Fusion', '2018', 'White'),
     ('HKNDGS7CU31E9Z7JW', 'Toyota', 'RAV4', '2018', 'Silver'),
     ('DAM41UDN3CHU2WVF6', 'Volvo', 'V60', '2019', 'Gray'),
-    ('DAM41UDN3CHU2WVF6', 'Volvo', 'V60 Cross Country', '2019', 'Gray')
+    ('DAM41UDN3CHU2WVF6', 'Volvo', 'V60 Cross Country', '2019', 'Gray');
     
 INSERT INTO salespersons (staff_id, name, store)
 VALUES ('00001', 'Petey Cruiser', 'Madrid'),

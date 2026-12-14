@@ -2,6 +2,8 @@ Create database if not exists lab_mysql;
 
 Use lab_mysql;
 
+DROP TABLE IF EXISTS invoices;
+
 Drop table if exists cars;
 
 Create table cars(
@@ -35,10 +37,7 @@ city varchar(100) not null,
 state_province varchar(100) not null,
 country varchar(100) not null,
 zip_code varchar(20) not null
-
 );
-
-DROP TABLE IF EXISTS invoices;
 
 Create table invoices(
 id int auto_increment primary key not null,
@@ -51,7 +50,3 @@ FOREIGN KEY (car_id) REFERENCES cars(id),
 FOREIGN KEY (customer_id) REFERENCES customers(id),
 FOREIGN KEY (salesperson_id) REFERENCES salespersons(id)
 );
-
-
-
-
