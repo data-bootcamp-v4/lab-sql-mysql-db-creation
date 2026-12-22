@@ -1,35 +1,42 @@
-use lab_creation;
-create table cars (vin_car int primary key);
-alter table cars
-add column manufacturer varchar(100),
-add column model varchar(100),
-add column year varchar(100),
-add column color varchar(100),
-add column inventory varchar(100);
+create database if not exists
+lab_mysql;
+
+use lab_mysql;
+
+create table cars (id int auto_increment primary key,
+vin varchar(100),
+manufacturer varchar(100),
+model varchar(100),
+year int,
+color varchar(100));
+
  
-create table customers (customer_id int primary key);
-alter table customers
-add column name varchar(100),
-add column phone_number varchar (100),
-add column email varchar (100),
-add column adress varchar(100),
-add column city varchar(100),
-add column state_province varchar(100),
-add column country varchar (100),
-add column zip_postalcode varchar(100);
+create table customers (id int  auto_increment primary key,
+customer_id varchar(100),
+name varchar(100),
+phone_number varchar (100),
+email varchar (100),
+address varchar(100),
+city varchar(100),
+state_province varchar(100),
+country varchar (100),
+zip_postalcode varchar(100));
 
-create table salespersons (staff_id int primary key);
-alter table salespersons
-add column name varchar(100),
-add column store varchar(100);
+create table salespersons (id int auto_increment primary key,
+staff_id varchar(100),
+name varchar(100),
+store varchar(100));
 
-create table invoices (invoice_number int primary key);
-alter table invoices
-add column date varchar(100),
-add column car varchar(100),
-add column customer varchar(100),
-add column salesperson_carsale varchar(100);
+create table invoices (id int auto_increment primary key,
+invoice_number varchar (100),
+ date date,
+ car_id int,
+customer_id int,
+salesperson_id int,
+foreign key (car_id) references cars(id),
+foreign key (customer_id) references customers(id),
+foreign key (salesperson_id) references salespersons(id));
 
 
-SHOW TABLES FROM lab_creation;
+SHOW TABLES FROM lab_mysql;
 
